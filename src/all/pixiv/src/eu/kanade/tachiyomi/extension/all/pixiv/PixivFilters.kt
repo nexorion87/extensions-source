@@ -29,8 +29,6 @@ internal class PixivFilters : MutableList<Filter<*>> by mutableListOf() {
 
     private val ratingFilter = object : Filter.Select<String>("Rating", RATING_VALUES, 2) {}.also(::add)
 
-
-    
     init {
         add(Filter.Header("(the following are ignored when the users filter is in use)"))
     }
