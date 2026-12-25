@@ -19,16 +19,18 @@ internal class PixivFilters : MutableList<Filter<*>> by mutableListOf() {
         add(Filter.Header("Deeplinks supported in search: pixiv link, aid:123, user:123, sid:123"))
     }
 
-    private val typeFilter = object : Filter.Select<String>("Type", TYPE_VALUES, 2) {}.also(::add)
+    private val typeFilter = object : Filter.Select<String>("Type", TYPE_VALUES, 0) {}.also(::add)
     private val tagsFilter = object : Filter.Text("Tags") {}.also(::add)
-    private val tagsModeFilter = object : Filter.Select<String>("Tags mode", TAGS_MODE_VALUES, 0) {}.also(::add)
+    private val tagsModeFilter = object : Filter.Select<String>("Tags mode", TAGS_MODE_VALUES, 1) {}.also(::add)
     private val usersFilter = object : Filter.Text("Users") {}.also(::add)
     init {
         add(Filter.Header("The usersFilter filter acts as lookup when search query is blank (requires login via WebView)"))
     }
 
-    private val ratingFilter = object : Filter.Select<String>("Rating", RATING_VALUES, 0) {}.also(::add)
+    private val ratingFilter = object : Filter.Select<String>("Rating", RATING_VALUES, 2) {}.also(::add)
 
+
+    
     init {
         add(Filter.Header("(the following are ignored when the users filter is in use)"))
     }
